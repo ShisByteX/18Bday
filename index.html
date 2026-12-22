@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chapter XVIII — Happy 18th Birthday, Suchi</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#050406',
+            velvet: '#14080D',
+            crimson: '#8F1D3A',
+            roseGold: '#E8B4B8',
+            champagne: '#F6E2D8',
+            amberCandle: '#D49A6A',
+          },
+          animation: {
+            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 7s ease-in-out infinite',
+            'shimmer': 'shimmer 3s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base Obsidian & Candlelight Atmosphere */
+    :root {
+      --bg-obsidian: #050406;
+      --rose-gold: #E8B4B8;
+      --champagne: #F6E2D8;
+      --crimson-glow: rgba(163, 28, 64, 0.25);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--champagne);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100dvh;
+      margin: 0;
+    }
+
+    /* Ambient Candlelight Radial Orbs */
+    .candle-bg {
+      background: 
+        radial-gradient(circle at 18% 15%, rgba(168, 36, 72, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 82% 28%, rgba(232, 180, 184, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(143, 29, 58, 0.16) 0%, transparent 50%),
+        #050406;
+    }
+
+    /* Luxury Glassmorphism Surfaces */
+    .obsidian-glass {
+      background: linear-gradient(145deg, rgba(24, 15, 20, 0.72) 0%, rgba(10, 7, 10, 0.85) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(232, 180, 184, 0.18);
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 0 rgba(255, 232, 235, 0.14);
+    }
+
+    .rose-card-glass {
+      background: linear-gradient(160deg, rgba(28, 16, 22, 0.65) 0%, rgba(11, 8, 11, 0.82) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(232, 180, 184, 0.15);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 235, 238, 0.1);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .rose-card-glass:hover {
+      border-color: rgba(232, 180, 184, 0.38);
+      box-shadow: 0 18px 40px rgba(143, 29, 58, 0.2), inset 0 1px 0 rgba(255, 235, 238, 0.2);
+    }
+
+    /* Rose Gold Gradient Text */
+    .text-rose-gradient {
+      background: linear-gradient(135deg, #FFF0EC 0%, #E8B4B8 45%, #D49A6A 80%, #F6E2D8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Horizontal Shake Animation for Wrong Passcode */
+    @keyframes vaultShake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-10px); }
+      30% { transform: translateX(9px); }
+      45% { transform: translateX(-7px); }
+      60% { transform: translateX(6px); }
+      75% { transform: translateX(-3px); }
+      90% { transform: translateX(2px); }
+    }
+
+    .animate-shake {
+      animation: vaultShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      border-color: rgba(244, 63, 94, 0.75) !important;
+      box-shadow: 0 0 35px rgba(225, 29, 72, 0.35), 0 25px 50px -12px rgba(0, 0, 0, 0.9) !important;
+    }
+
+    /* Keypad Tactile Buttons */
+    .keypad-btn {
+      background: rgba(255, 235, 238, 0.04);
+      border: 1px solid rgba(232, 180, 184, 0.14);
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+
+    .keypad-btn:hover {
+      background: rgba(232, 180, 184, 0.12);
+      border-color: rgba(232, 180, 184, 0.32);
+    }
+
+    .keypad-btn:active, .keypad-btn.key-pressed {
+      transform: scale(0.93);
+      background: rgba(232, 180, 184, 0.22);
+      border-color: rgba(232, 180, 184, 0.55);
+      box-shadow: 0 0 18px rgba(232, 180, 184, 0.25);
+    }
+
+    /* 3D Card Flip Mechanics for 18 Wishes */
+    .wish-flip-container {
+      perspective: 1100px;
+    }
+
+    .wish-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+    }
+
+    .wish-flip-container.is-flipped .wish-flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .wish-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+
+    .wish-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, rgba(64, 17, 32, 0.85) 0%, rgba(18, 9, 14, 0.94) 100%);
+      border: 1px solid rgba(232, 180, 184, 0.35);
+      box-shadow: 0 16px 36px rgba(143, 29, 58, 0.25), inset 0 1px 0 rgba(255, 232, 235, 0.2);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050406;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(232, 180, 184, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(232, 180, 184, 0.45);
+    }
+
+    /* SVG Line Draw Subtle Glow */
+    .rose-svg-glow {
+      filter: drop-shadow(0 0 14px rgba(232, 180, 184, 0.35));
+    }
+  </style>
+</head>
+<body class="candle-bg text-champagne antialiased selection:bg-roseGold/30 selection:text-white">
+
+  <!-- FULL-SCREEN INTERACTIVE ROSE PETALS & GOLDEN BOKEH CANVAS -->
+  <canvas id="roseCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- 1. SECRET PASSCODE GATE (OBSIDIAN GLASS VAULT LOCK SCREEN)            -->
+  <!-- ===================================================================== -->
+  <section id="lockScreen" aria-label="Private Vault Access" class="fixed inset-0 z-40 flex items-center justify-center p-4 sm:p-6 transition-all duration-1000 ease-out">
+    <!-- Ambient Backdrop Glow -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] rounded-full bg-crimson/20 blur-[100px] animate-pulse-slow"></div>
+    </div>
+
+    <!-- Obsidian Glass Vault Card -->
+    <div id="vaultCard" class="obsidian-glass relative w-full max-w-[390px] rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center transition-all duration-300">
+      
+      <!-- Top Subtle Emblem & Rose SVG -->
+      <div class="mb-3 relative flex items-center justify-center">
+        <div class="w-14 h-14 rounded-full bg-roseGold/10 border border-roseGold/25 flex items-center justify-center rose-svg-glow">
+          <!-- Delicate Glowing Minimalist Rose SVG -->
+          <svg class="w-8 h-8 text-roseGold" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 34c-6 0-11-4.5-11-10.5S26 13 32 13s11 4.5 11 10.5S38 34 32 34z"/>
+            <path d="M32 28c-3.3 0-6-2.5-6-5.5S28.7 17 32 17s6 2.5 6 5.5S35.3 28 32 28z"/>
+            <path d="M29 22.5c0-1.7 1.3-3 3-3s3 1.3 3 3-1.3 3-3 3"/>
+            <path d="M21 24c-2.5 3.5-1.5 9.5 3 12.5 4.2 2.8 11.8 2.8 16 0 4.5-3 5.5-9 3-12.5"/>
+            <path d="M32 39v16"/>
+            <path d="M32 47c-4.5-1-8-4.5-8-8 4 0 7.2 2.8 8 8z"/>
+            <path d="M32 44c4.5-1 8-4.5 8-8-4 0-7.2 2.8-8 8z"/>
+          </svg>
+        </div>
+      </div>
+
+      <span class="text-[11px] uppercase tracking-[0.28em] text-roseGold/80 font-medium mb-1">Private Keepsake</span>
+      <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-rose-gradient tracking-tight">For Suchi</h1>
+      <p class="text-xs sm:text-sm text-champagne/65 mt-1.5 max-w-[260px] leading-relaxed">
+        Enter the 5-digit secret key to unlock your 18th birthday sanctuary.
+      </p>
+
+      <!-- 5-Digit PIN Display (Formatted cleanly as XX,XXX) -->
+      <div class="w-full mt-5 mb-2">
+        <div id="pinDisplayBox" class="w-full py-3.5 px-4 rounded-2xl bg-black/50 border border-roseGold/20 flex items-center justify-center gap-2 sm:gap-2.5 shadow-inner">
+          <span data-slot="0" class="pin-slot w-8 h-10 rounded-xl bg-white/[0.03] border border-roseGold/15 flex items-center justify-center font-serif text-xl sm:text-2xl text-champagne transition-all">•</span>
+          <span data-slot="1" class="pin-slot w-8 h-10 rounded-xl bg-white/[0.03] border border-roseGold/15 flex items-center justify-center font-serif text-xl sm:text-2xl text-champagne transition-all">•</span>
+          <span class="font-serif text-xl text-roseGold/60 select-none pb-1">,</span>
+          <span data-slot="2" class="pin-slot w-8 h-10 rounded-xl bg-white/[0.03] border border-roseGold/15 flex items-center justify-center font-serif text-xl sm:text-2xl text-champagne transition-all">•</span>
+          <span data-slot="3" class="pin-slot w-8 h-10 rounded-xl bg-white/[0.03] border border-roseGold/15 flex items-center justify-center font-serif text-xl sm:text-2xl text-champagne transition-all">•</span>
+          <span data-slot="4" class="pin-slot w-8 h-10 rounded-xl bg-white/[0.03] border border-roseGold/15 flex items-center justify-center font-serif text-xl sm:text-2xl text-champagne transition-all">•</span>
+        </div>
+
+        <!-- Inline Error / Hint Status -->
+        <div class="h-6 flex items-center justify-center mt-1.5">
+          <p id="lockFeedback" role="alert" class="text-xs font-medium text-rose-400 opacity-0 transition-opacity duration-200">
+            Incorrect code — try again
+          </p>
+        </div>
+      </div>
+
+      <!-- Custom Touch-Friendly Numeric Keypad -->
+      <div class="grid grid-cols-3 gap-2.5 w-full max-w-[280px] select-none" aria-label="Numeric Keypad">
+        <button type="button" data-key="1" class="keypad-btn h-12 sm:h-13 rounded-2xl font-serif text-xl text-champagne flex items-center justify-center">1</button>
+        <button type="button" data-key="2" class="keypad-btn h-12 sm:h-13 rounded-2xl font-serif text-xl text-champagne flex items-center justify-center">2</button>
+        <button type="button" data-key="3" class="keypad-btn h-12 sm:h-13 rounded-2xl font-serif text-xl text-champagne flex items-center justify-center">3</button>
+        <button type="button" data-key="4" class="keypad-btn h-12 sm:h-13 rounded-2xl font-serif text-xl text-champagne flex items-center justify-center">4</button>
+        <button type="button" data-key="5" class="keypad-btn h-12 sm:h-13 rounded-2xl font-serif text-xl text-champagne flex items-center justify-center">5</button>
+        <button type="button" data-key="6" class="keypad-btn h-12 sm:h-13 rounded-2xl font-serif text-xl text-champagne flex items-center justify-center">6</button>
+        <button type="button" data-key="7" class="keypad-btn h-12 sm:h-13 rounded-2xl font-serif text-xl text-champagne flex items-center justify-center">7</button>
+        <button type="button" data-key="8" class="keypad-btn h-12 sm:h-13 rounded-2xl font-serif text-xl text-champagne flex items-center justify-center">8</button>
+        <button type="button" data-key="9" class="keypad-btn h-12 sm:h-13 rounded-2xl font-serif text-xl text-champagne flex items-center justify-center">9</button>
+        
+        <!-- Clear Button -->
+        <button type="button" id="clearKeyBtn" aria-label="Clear code" class="keypad-btn h-12 sm:h-13 rounded-2xl text-xs uppercase tracking-wider text-roseGold/75 flex items-center justify-center font-medium">
+          Clear
+        </button>
+        
+        <button type="button" data-key="0" class="keypad-btn h-12 sm:h-13 rounded-2xl font-serif text-xl text-champagne flex items-center justify-center">0</button>
+        
+        <!-- Backspace Button -->
+        <button type="button" id="backspaceKeyBtn" aria-label="Delete last digit" class="keypad-btn h-12 sm:h-13 rounded-2xl text-roseGold/85 flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+            <line x1="18" y1="9" x2="12" y2="15"/>
+            <line x1="12" y1="9" x2="18" y2="15"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Primary Unlock Action Button -->
+      <button type="button" id="unlockBtn" class="mt-5 w-full max-w-[280px] py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#9E2444] via-[#C84B68] to-[#D49A6A] text-white font-medium text-sm tracking-wider uppercase shadow-lg shadow-crimson/40 hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+        </svg>
+        <span>Unlock</span>
+      </button>
+
+      <!-- Subtle Keyboard Input Support Note -->
+      <p class="text-[11px] text-champagne/40 mt-3.5">
+        Tap keypad or type numbers on your keyboard
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MAIN BIRTHDAY EXPERIENCE FOR SUCHI (HIDDEN UNTIL UNLOCKED)         -->
+  <!-- ===================================================================== -->
+  <main id="mainExperience" class="hidden opacity-0 transition-opacity duration-1000 ease-out relative z-10 pb-28">
+    
+    <!-- Top Subtle Navigation / Chapter Header -->
+    <header class="w-full max-w-5xl mx-auto px-5 pt-6 sm:pt-8 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-roseGold animate-ping"></span>
+        <span class="text-[11px] uppercase tracking-[0.25em] text-roseGold/85 font-medium">Suchi • XVIII</span>
+      </div>
+      <span class="text-xs font-serif italic text-champagne/60">Tap anywhere for roses</span>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="w-full max-w-4xl mx-auto px-5 pt-10 pb-14 sm:pt-16 sm:pb-20 flex flex-col items-center text-center">
+      
+      <!-- Minimalist SVG Blooming Rose Line-Art Crest -->
+      <div class="relative mb-7 animate-float">
+        <div class="absolute inset-0 rounded-full bg-roseGold/20 blur-2xl scale-125"></div>
+        <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full obsidian-glass flex items-center justify-center p-4 rose-svg-glow">
+          <svg class="w-full h-full text-roseGold" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Outer Delicate Crest Ring -->
+            <circle cx="60" cy="60" r="54" stroke-opacity="0.25" stroke-dasharray="3 4"/>
+            <circle cx="60" cy="60" r="49" stroke-opacity="0.15"/>
+            
+            <!-- Blooming Rose Petals Line Art -->
+            <path d="M60 66c-12 0-21-8.5-21-19.5S48 27 60 27s21 8.5 21 19.5S72 66 60 66z"/>
+            <path d="M60 58c-7.5 0-13.5-5.5-13.5-12.5S52.5 33 60 33s13.5 5.5 13.5 12.5S67.5 58 60 58z"/>
+            <path d="M60 50c-3.8 0-7-2.8-7-6.5S56.2 37 60 37s7 2.8 7 6.5S63.8 50 60 50z"/>
+            <path d="M57.5 43.5c0-1.5 1.1-2.5 2.5-2.5s2.5 1 2.5 2.5-1.1 2.5-2.5 2.5"/>
+            
+            <!-- Unfurling Outer Side Petals -->
+            <path d="M39 46c-5 6.5-3.5 18 5.5 23.5 8 5 23 5 31 0 9-5.5 10.5-17 5.5-23.5"/>
+            <path d="M44 65c4 6.5 11.5 9.5 16 9.5s12-3 16-9.5"/>
+            
+            <!-- Stem & Graceful Leaves -->
+            <path d="M60 74.5V102"/>
+            <path d="M60 88c-8.5-1.5-15-8-15-14.5 7.5 0 13.5 5 15 14.5z"/>
+            <path d="M60 83c8.5-1.5 15-8 15-14.5-7.5 0-13.5 5-15 14.5z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Subtle Chapter XVIII Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full obsidian-glass border border-roseGold/30 mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-amberCandle"></span>
+        <span class="text-[11px] sm:text-xs uppercase tracking-[0.32em] text-roseGold font-semibold">Chapter XVIII</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-amberCandle"></span>
+      </div>
+
+      <!-- Main Hero Headline -->
+      <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight leading-[1.12] text-rose-gradient">
+        Happy 18th Birthday, <span class="italic font-normal block sm:inline mt-1 sm:mt-0">Suchi</span>
+      </h1>
+
+      <!-- Warm Subtitle -->
+      <p class="mt-5 sm:mt-6 text-base sm:text-lg text-champagne/80 max-w-xl leading-relaxed font-light">
+        Welcome to eighteen—a radiant new chapter of grace, fearless dreams, and every wonderful moment waiting to unfold before you.
+      </p>
+
+      <!-- Decorative Divider -->
+      <div class="mt-9 flex items-center gap-3 opacity-60">
+        <span class="h-[1px] w-14 sm:w-24 bg-gradient-to-r from-transparent to-roseGold"></span>
+        <svg class="w-4 h-4 text-roseGold" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+        </svg>
+        <span class="h-[1px] w-14 sm:w-24 bg-gradient-to-l from-transparent to-roseGold"></span>
+      </div>
+    </section>
+
+    <!-- FEATURED GLASSMORPHIC KEEPSAKE LETTER -->
+    <section class="w-full max-w-3xl mx-auto px-5 mb-16 sm:mb-24">
+      <article class="obsidian-glass rounded-3xl p-7 sm:p-11 md:p-12 relative overflow-hidden">
+        <!-- Subtle Corner Glow -->
+        <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-roseGold/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-crimson/20 blur-3xl pointer-events-none"></div>
+
+        <div class="flex items-center justify-between border-b border-roseGold/15 pb-4 mb-6">
+          <span class="text-xs uppercase tracking-[0.25em] text-roseGold/80 font-medium">A Keepsake Note</span>
+          <span class="font-serif italic text-sm text-champagne/60">Eighteen Roses for You</span>
+        </div>
+
+        <div class="space-y-5 text-champagne/90 text-base sm:text-[17px] leading-[1.85] font-light">
+          <p class="font-serif italic text-xl sm:text-2xl text-roseGold">
+            Dearest Suchi,
+          </p>
+          <p>
+            Turning eighteen is more than just a milestone—it is the quiet, luminous threshold where everything you have been growing toward begins to bloom in full color. Watching the kindness you carry, the warmth you bring into every room, and the effortless grace with which you care for the people around you is truly something rare.
+          </p>
+          <p>
+            As you step into this new year of your life, I hope you always remember how deeply valued and admired you are. May your days be filled with unhurried laughter, fearless curiosity, gentle mornings, and dreams bold enough to match the brightness of your heart.
+          </p>
+          <p>
+            No matter where life leads you in this next chapter, may you always feel cherished, protected, and celebrated—today on your 18th birthday, and every single day after.
+          </p>
+        </div>
+
+        <!-- Inline Preview Signature -->
+        <div class="mt-8 pt-6 border-t border-roseGold/15 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <span class="text-xs uppercase tracking-[0.22em] text-champagne/50">With all my heart</span>
+          <p class="font-serif italic text-xl sm:text-2xl text-rose-gradient">
+            - From Snehashis
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- INTERACTIVE "18 WISHES FOR YOUR 18TH" DECK / GRID -->
+    <section class="w-full max-w-5xl mx-auto px-5 mb-20 sm:mb-28">
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <span class="text-[11px] uppercase tracking-[0.28em] text-roseGold/80 font-medium">Tap Any Card to Reveal</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-rose-gradient mt-2">
+          18 Wishes for Your 18th
+        </h2>
+        <p class="text-sm sm:text-base text-champagne/65 mt-2.5">
+          Eighteen blessings—numbered I through XVIII—curated for every season of your eighteenth year.
+        </p>
+
+        <!-- Filter & Action Controls -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
+          <button type="button" data-filter="all" class="filter-pill active px-4 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all bg-roseGold/20 text-roseGold border border-roseGold/40">
+            All (18)
+          </button>
+          <button type="button" data-filter="heart" class="filter-pill px-4 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all bg-white/[0.03] text-champagne/70 border border-roseGold/15 hover:border-roseGold/35">
+            Heart &amp; Joy
+          </button>
+          <button type="button" data-filter="courage" class="filter-pill px-4 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all bg-white/[0.03] text-champagne/70 border border-roseGold/15 hover:border-roseGold/35">
+            Dreams &amp; Courage
+          </button>
+          <button type="button" data-filter="serenity" class="filter-pill px-4 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all bg-white/[0.03] text-champagne/70 border border-roseGold/15 hover:border-roseGold/35">
+            Peace &amp; Grace
+          </button>
+          <button type="button" id="revealAllBtn" class="px-4 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all bg-crimson/30 text-champagne border border-roseGold/30 hover:bg-crimson/50">
+            Flip All
+          </button>
+        </div>
+      </div>
+
+      <!-- 18 Wishes Responsive Grid -->
+      <div id="wishesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Cards dynamically populated via JavaScript -->
+      </div>
+    </section>
+
+    <!-- DEDICATED CLOSING SIGNATURE SECTION -->
+    <section class="w-full max-w-2xl mx-auto px-5 pt-4 pb-12 text-center">
+      <div class="obsidian-glass rounded-3xl px-6 py-10 sm:py-12 relative">
+        <svg class="w-7 h-7 text-roseGold/80 mx-auto mb-4" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 34c-6 0-11-4.5-11-10.5S26 13 32 13s11 4.5 11 10.5S38 34 32 34z"/>
+          <path d="M32 28c-3.3 0-6-2.5-6-5.5S28.7 17 32 17s6 2.5 6 5.5S35.3 28 32 28z"/>
+          <path d="M32 39v16"/>
+          <path d="M32 47c-4.5-1-8-4.5-8-8 4 0 7.2 2.8 8 8z"/>
+          <path d="M32 44c4.5-1 8-4.5 8-8-4 0-7.2 2.8 8 8z"/>
+        </svg>
+
+        <p class="font-serif italic text-lg sm:text-xl text-champagne/80 max-w-md mx-auto leading-relaxed">
+          “May your 18th year be as unforgettable, gentle, and radiant as you are.”
+        </p>
+
+        <!-- Prominent Closing Signature -->
+        <div class="mt-6">
+          <p class="font-serif italic text-3xl sm:text-4xl font-semibold text-rose-gradient tracking-wide">
+            - From Snehashis
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLEAN SUBTLE FOOTER -->
+    <footer class="w-full py-6 text-center border-t border-roseGold/10">
+      <p class="text-[11px] uppercase tracking-[0.35em] text-champagne/45 font-medium">
+        MADE BY SNEHASHIS
+      </p>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 3. FLOATING GLASS PILL CONTROLS (SHOWER ROSES + PAUSE/RESUME)         -->
+  <!-- ===================================================================== -->
+  <div id="petalControls" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 p-1.5 rounded-full obsidian-glass border border-roseGold/30 shadow-2xl">
+    <button type="button" id="showerRosesBtn" class="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#9E2444] to-[#C84B68] text-white text-xs font-medium tracking-wider uppercase shadow-md hover:brightness-110 active:scale-95 transition-all">
+      <!-- Mini Rose Icon -->
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 13c-3 0-5.5-2.2-5.5-5S9 3 12 3s5.5 2.2 5.5 5-2.5 5-5.5 5z"/>
+        <path d="M12 13v8"/>
+        <path d="M12 18c-2.5-.5-4-2-4-4 2 0 3.5 1.3 4 4z"/>
+      </svg>
+      <span>Shower Roses</span>
+    </button>
+
+    <button type="button" id="togglePetalsBtn" aria-label="Pause or resume ambient petals" title="Pause / Resume Petals" class="w-9 h-9 rounded-full bg-white/[0.05] hover:bg-roseGold/15 border border-roseGold/20 text-roseGold flex items-center justify-center transition-all active:scale-90">
+      <!-- Pause Icon (default when running) -->
+      <svg id="pauseIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <rect x="6" y="4" width="4" height="16" rx="1"/>
+        <rect x="14" y="4" width="4" height="16" rx="1"/>
+      </svg>
+      <!-- Play Icon (hidden when running) -->
+      <svg id="playIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="6 4 20 12 6 20 6 4"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: PASSCODE VAULT, WISH DECK & 3D ROSE PETAL CANVAS ENGINE   -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+       * 1. SECRET PASSCODE GATE LOGIC (Code: 39,426 / 39426)
+       * ------------------------------------------------------------------- */
+      const SECRET_CODE = '39426';
+      let currentDigits = '';
+      let isUnlocked = false;
+
+      const lockScreen = document.getElementById('lockScreen');
+      const vaultCard = document.getElementById('vaultCard');
+      const pinSlots = document.querySelectorAll('.pin-slot');
+      const lockFeedback = document.getElementById('lockFeedback');
+      const unlockBtn = document.getElementById('unlockBtn');
+      const clearKeyBtn = document.getElementById('clearKeyBtn');
+      const backspaceKeyBtn = document.getElementById('backspaceKeyBtn');
+      const keypadButtons = document.querySelectorAll('.keypad-btn[data-key]');
+      const mainExperience = document.getElementById('mainExperience');
+      const petalControls = document.getElementById('petalControls');
+
+      function updatePinDisplay() {
+        pinSlots.forEach((slot, index) => {
+          if (index < currentDigits.length) {
+            slot.textContent = currentDigits[index];
+            slot.classList.add('border-roseGold/60', 'bg-roseGold/10', 'text-white', 'scale-105');
+            slot.classList.remove('border-roseGold/15', 'bg-white/[0.03]', 'text-champagne');
+          } else {
+            slot.textContent = '•';
+            slot.classList.remove('border-roseGold/60', 'bg-roseGold/10', 'text-white', 'scale-105');
+            slot.classList.add('border-roseGold/15', 'bg-white/[0.03]', 'text-champagne');
+          }
+        });
+      }
+
+      function showLockError(message = 'Incorrect code — try again') {
+        lockFeedback.textContent = message;
+        lockFeedback.classList.remove('opacity-0');
+        vaultCard.classList.remove('animate-shake');
+        void vaultCard.offsetWidth; // Force reflow to restart animation
+        vaultCard.classList.add('animate-shake');
+
+        setTimeout(() => {
+          vaultCard.classList.remove('animate-shake');
+        }, 550);
+      }
+
+      function hideLockError() {
+        lockFeedback.classList.add('opacity-0');
+      }
+
+      function sanitizeCode(raw) {
+        return String(raw).replace(/[\s,]+/g, '').replace(/\D/g, '');
+      }
+
+      function appendDigit(digit) {
+        if (isUnlocked) return;
+        hideLockError();
+        if (currentDigits.length < 5) {
+          currentDigits += digit;
+          updatePinDisplay();
+          // Auto-verify once 5th digit is entered for seamless UX
+          if (currentDigits.length === 5) {
+            setTimeout(verifyPasscode, 160);
+          }
+        }
+      }
+
+      function deleteLastDigit() {
+        if (isUnlocked) return;
+        hideLockError();
+        if (currentDigits.length > 0) {
+          currentDigits = currentDigits.slice(0, -1);
+          updatePinDisplay();
+        }
+      }
+
+      function clearDigits() {
+        if (isUnlocked) return;
+        hideLockError();
+        currentDigits = '';
+        updatePinDisplay();
+      }
+
+      function verifyPasscode() {
+        if (isUnlocked) return;
+        const cleaned = sanitizeCode(currentDigits);
+
+        if (cleaned === SECRET_CODE) {
+          isUnlocked = true;
+          hideLockError();
+
+          // Celebratory burst of rose petals from center
+          spawnRadialBloom(window.innerWidth / 2, window.innerHeight / 2, 55);
+          triggerRoseShower(65);
+
+          // Dissolve lock screen smoothly into main birthday experience
+          lockScreen.style.opacity = '0';
+          lockScreen.style.transform = 'scale(1.04)';
+          lockScreen.style.pointerEvents = 'none';
+
+          mainExperience.classList.remove('hidden');
+          petalControls.classList.remove('hidden');
+
+          requestAnimationFrame(() => {
+            mainExperience.classList.remove('opacity-0');
+          });
+
+          setTimeout(() => {
+            lockScreen.style.display = 'none';
+          }, 1000);
+        } else {
+          showLockError('Incorrect code — try again');
+          setTimeout(() => {
+            currentDigits = '';
+            updatePinDisplay();
+          }, 380);
+        }
+      }
+
+      // Touch & Click Events for Custom Keypad
+      keypadButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          appendDigit(btn.getAttribute('data-key'));
+        });
+      });
+
+      clearKeyBtn.addEventListener('click', clearDigits);
+      backspaceKeyBtn.addEventListener('click', deleteLastDigit);
+      unlockBtn.addEventListener('click', verifyPasscode);
+
+      // Physical Keyboard Support (Numbers, Backspace, Enter, Paste)
+      window.addEventListener('keydown', (e) => {
+        if (isUnlocked) return;
+
+        if (e.key >= '0' && e.key <= '9') {
+          e.preventDefault();
+          const matchingBtn = document.querySelector(`.keypad-btn[data-key="${e.key}"]`);
+          if (matchingBtn) {
+            matchingBtn.classList.add('key-pressed');
+            setTimeout(() => matchingBtn.classList.remove('key-pressed'), 140);
+          }
+          appendDigit(e.key);
+        } else if (e.key === 'Backspace' || e.key === 'Delete') {
+          e.preventDefault();
+          deleteLastDigit();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          clearDigits();
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          verifyPasscode();
+        }
+      });
+
+      window.addEventListener('paste', (e) => {
+        if (isUnlocked) return;
+        const pasted = (e.clipboardData || window.clipboardData).getData('text');
+        const cleaned = sanitizeCode(pasted).slice(0, 5);
+        if (cleaned.length > 0) {
+          e.preventDefault();
+          currentDigits = cleaned;
+          updatePinDisplay();
+          if (currentDigits.length === 5) {
+            setTimeout(verifyPasscode, 160);
+          }
+        }
+      });
+
+      /* -------------------------------------------------------------------
+       * 2. "18 WISHES FOR YOUR 18TH" DATA & INTERACTIVE FLIP DECK
+       * ------------------------------------------------------------------- */
+      const wishesData = [
+        { numeral: 'I', category: 'heart', title: 'Unfiltered Joy', text: 'May your 18th year overflow with spontaneous laughter that leaves your cheeks warm and your spirit light.' },
+        { numeral: 'II', category: 'courage', title: 'Fearless Wings', text: 'May you step into adulthood with quiet confidence, trusting your voice and the strength already inside you.' },
+        { numeral: 'III', category: 'serenity', title: 'Gentle Mornings', text: 'May every sunrise greet you with peace, clarity, and the comforting certainty that good things are on their way.' },
+        { numeral: 'IV', category: 'heart', title: 'Deeply Cherished', text: 'May you always be surrounded by souls who celebrate your softness, honor your heart, and never take your presence for granted.' },
+        { numeral: 'V', category: 'courage', title: 'Wildest Dreams', text: 'May the wishes you whisper in the quiet hours bloom into milestones beyond what you ever imagined.' },
+        { numeral: 'VI', category: 'serenity', title: 'Unshakeable Calm', text: 'Even when the world moves too fast, may you always carry a sanctuary of stillness and grace within yourself.' },
+        { numeral: 'VII', category: 'heart', title: 'Golden Memories', text: 'May this year gift you unforgettable sunsets, late-night talks, and moments you will smile about decades from now.' },
+        { numeral: 'VIII', category: 'courage', title: 'Boundless Curiosity', text: 'May you never lose your sense of wonder—exploring new horizons, learning boldly, and welcoming every adventure.' },
+        { numeral: 'IX', category: 'serenity', title: 'Radiant Health', text: 'May your days be blessed with vibrant energy, restful nights, and a heart that feels whole and thriving.' },
+        { numeral: 'X', category: 'heart', title: 'Kindness Returned', text: 'You give so much warmth to everyone around you; may the universe return that generosity tenfold to your doorstep.' },
+        { numeral: 'XI', category: 'courage', title: 'Resilient Grace', text: 'Whenever life tests your patience, may you bend like a rose in the wind—never breaking, always blooming stronger.' },
+        { numeral: 'XII', category: 'serenity', title: 'Softness Protected', text: 'As you grow wiser and stronger at eighteen, may the world always be gentle with your tender, compassionate heart.' },
+        { numeral: 'XIII', category: 'heart', title: 'True Companionship', text: 'May loyal friendships and genuine love walk beside you through every triumph and every quiet season.' },
+        { numeral: 'XIV', category: 'courage', title: 'Your Own Rhythm', text: 'May you never feel rushed by anyone else’s timeline, blooming beautifully at your own unhurried pace.' },
+        { numeral: 'XV', category: 'serenity', title: 'Starlit Wonder', text: 'May you always find magic in the small details—rain on glass, warm candlelight, and songs that feel written for you.' },
+        { numeral: 'XVI', category: 'heart', title: 'Effortless Laughter', text: 'May happiness find you in ordinary afternoons and turn simple moments into your favorite memories.' },
+        { numeral: 'XVII', category: 'courage', title: 'Limitless Horizons', text: 'Eighteen is just your opening chapter; may every door meant for you open with ease and unmistakable timing.' },
+        { numeral: 'XVIII', category: 'heart', title: 'Always Celebrated', text: 'Today and always, Suchi, may you know how extraordinary you are—and how deeply you are appreciated.' }
+      ];
+
+      const wishesGrid = document.getElementById('wishesGrid');
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const revealAllBtn = document.getElementById('revealAllBtn');
+      let allFlipped = false;
+
+      function renderWishes(filter = 'all') {
+        wishesGrid.innerHTML = '';
+        allFlipped = false;
+        revealAllBtn.textContent = 'Flip All';
+
+        const filtered = filter === 'all'
+          ? wishesData
+          : wishesData.filter((item) => item.category === filter);
+
+        filtered.forEach((wish) => {
+          const cardWrapper = document.createElement('div');
+          cardWrapper.className = 'wish-flip-container h-52 sm:h-56 cursor-pointer select-none';
+          cardWrapper.setAttribute('role', 'button');
+          cardWrapper.setAttribute('tabindex', '0');
+          cardWrapper.setAttribute('aria-label', `Wish ${wish.numeral}: ${wish.title}. Tap to flip.`);
+
+          cardWrapper.innerHTML = `
+            <div class="wish-flip-inner">
+              <!-- Front Face -->
+              <div class="wish-face rose-card-glass p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="font-serif italic text-2xl sm:text-3xl text-roseGold/90">${wish.numeral}</span>
+                  <span class="w-7 h-7 rounded-full bg-roseGold/10 border border-roseGold/20 flex items-center justify-center text-roseGold/80">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+                    </svg>
+                  </span>
+                </div>
+                
+                <div>
+                  <p class="text-[10px] uppercase tracking-[0.25em] text-roseGold/60 mb-1">Wish ${wish.numeral}</p>
+                  <h3 class="font-serif text-xl sm:text-2xl text-champagne font-medium">${wish.title}</h3>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px] text-champagne/45 pt-2 border-t border-roseGold/10">
+                  <span>Tap to open</span>
+                  <span class="text-roseGold/70">XVIII</span>
+                </div>
+              </div>
+
+              <!-- Back Face (Revealed Wish) -->
+              <div class="wish-face wish-back p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between border-b border-roseGold/20 pb-2.5">
+                  <span class="font-serif italic text-lg text-roseGold">${wish.numeral}. ${wish.title}</span>
+                  <span class="text-[10px] uppercase tracking-widest text-roseGold/60">For Suchi</span>
+                </div>
+                <p class="text-sm sm:text-[15px] text-champagne/95 leading-relaxed font-light my-auto py-2">
+                  “${wish.text}”
+                </p>
+                <div class="text-right text-[10px] uppercase tracking-[0.2em] text-roseGold/60">
+                  Tap to close
+                </div>
+              </div>
+            </div>
+          `;
+
+          const toggleFlip = (e) => {
+            e.stopPropagation();
+            cardWrapper.classList.toggle('is-flipped');
+            const rect = cardWrapper.getBoundingClientRect();
+            spawnRadialBloom(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
+          };
+
+          cardWrapper.addEventListener('click', toggleFlip);
+          cardWrapper.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleFlip(e);
+            }
+          });
+
+          wishesGrid.appendChild(cardWrapper);
+        });
+      }
+
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', (e) => {
+          e.stopPropagation();
+          filterPills.forEach((p) => {
+            p.classList.remove('active', 'bg-roseGold/20', 'text-roseGold', 'border-roseGold/40');
+            p.classList.add('bg-white/[0.03]', 'text-champagne/70', 'border-roseGold/15');
+          });
+          pill.classList.add('active', 'bg-roseGold/20', 'text-roseGold', 'border-roseGold/40');
+          pill.classList.remove('bg-white/[0.03]', 'text-champagne/70', 'border-roseGold/15');
+          renderWishes(pill.getAttribute('data-filter'));
+        });
+      });
+
+      revealAllBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        allFlipped = !allFlipped;
+        const cards = wishesGrid.querySelectorAll('.wish-flip-container');
+        cards.forEach((card, idx) => {
+          setTimeout(() => {
+            if (allFlipped) {
+              card.classList.add('is-flipped');
+            } else {
+              card.classList.remove('is-flipped');
+            }
+          }, idx * 35);
+        });
+        revealAllBtn.textContent = allFlipped ? 'Reset Cards' : 'Flip All';
+        if (allFlipped) {
+          triggerRoseShower(28);
+        }
+      });
+
+      renderWishes('all');
+
+      /* -------------------------------------------------------------------
+       * 3. INTERACTIVE HTML5 CANVAS: 3D-TUMBLING ROSE PETALS & GOLDEN BOKEH
+       * ------------------------------------------------------------------- */
+      const canvas = document.getElementById('roseCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      let ambientPaused = false;
+      const petals = [];
+      const bokehParticles = [];
+
+      // Velvet Crimson, Blush Rose & Champagne Petal Palettes
+      const petalPalettes = [
+        { base: '#9E1B3B', highlight: '#D94E6F', shadow: '#4A0819' }, // Deep Velvet Crimson
+        { base: '#BA2D52', highlight: '#E87A96', shadow: '#5C0D22' }, // Rich Ruby Rose
+        { base: '#D67A8C', highlight: '#F6B8C4', shadow: '#7D293B' }, // Warm Blush Petal
+        { base: '#80132E', highlight: '#B83354', shadow: '#360410' }, // Dark Burgundy Velvet
+        { base: '#E3A1AC', highlight: '#FFE0E5', shadow: '#8F4554' }  // Soft Rose Gold Silk
+      ];
+
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+
+      class BokehOrb {
+        constructor() {
+          this.reset(true);
+        }
+        reset(initial = false) {
+          this.x = Math.random() * width;
+          this.y = initial ? Math.random() * height : height + 20;
+          this.radius = 1.5 + Math.random() * 4.5;
+          this.vy = -(0.15 + Math.random() * 0.35);
+          this.vx = (Math.random() - 0.5) * 0.25;
+          this.alpha = 0.12 + Math.random() * 0.35;
+          this.phase = Math.random() * Math.PI * 2;
+          this.hue = Math.random() > 0.4 ? '232, 180, 184' : '212, 154, 106';
+        }
+        update() {
+          this.x += this.vx + Math.sin(this.phase) * 0.12;
+          this.y += this.vy;
+          this.phase += 0.015;
+          if (this.y < -20 || this.x < -20 || this.x > width + 20) {
+            this.reset(false);
+          }
+        }
+        draw(ctx) {
+          const glowAlpha = this.alpha * (0.65 + 0.35 * Math.sin(this.phase * 1.5));
+          const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.radius * 2.4);
+          grad.addColorStop(0, `rgba(${this.hue}, ${glowAlpha})`);
+          grad.addColorStop(1, `rgba(${this.hue}, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius * 2.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      class RosePetal {
+        constructor(options = {}) {
+          this.isBurst = Boolean(options.isBurst);
+          this.palette = petalPalettes[Math.floor(Math.random() * petalPalettes.length)];
+          this.size = options.size || (9 + Math.random() * 11);
+
+          if (this.isBurst) {
+            this.x = options.x;
+            this.y = options.y;
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 1.8 + Math.random() * 5.2;
+            this.vx = Math.cos(angle) * speed;
+            this.vy = Math.sin(angle) * speed - 1.5;
+            this.gravity = 0.065;
+            this.drag = 0.975;
+            this.life = 1.0;
+            this.decay = 0.007 + Math.random() * 0.007;
+          } else {
+            this.x = options.x !== undefined ? options.x : Math.random() * width;
+            this.y = options.y !== undefined ? options.y : -20 - Math.random() * height;
+            this.vx = (Math.random() - 0.5) * 0.7;
+            this.vy = 0.75 + Math.random() * 1.35;
+            this.life = 1.0;
+          }
+
+          // 3D Tumbling Rotation Angles & Angular Velocities
+          this.rotZ = Math.random() * Math.PI * 2;
+          this.rotX = Math.random() * Math.PI * 2;
+          this.rotY = Math.random() * Math.PI * 2;
+          this.dRotZ = (Math.random() - 0.5) * 0.04;
+          this.dRotX = 0.02 + Math.random() * 0.045;
+          this.dRotY = 0.02 + Math.random() * 0.045;
+          this.swayPhase = Math.random() * Math.PI * 2;
+          this.swaySpeed = 0.015 + Math.random() * 0.02;
+          this.swayAmp = 0.4 + Math.random() * 0.85;
+        }
+
+        update() {
+          this.swayPhase += this.swaySpeed;
+          this.rotZ += this.dRotZ;
+          this.rotX += this.dRotX;
+          this.rotY += this.dRotY;
+
+          if (this.isBurst) {
+            this.vx *= this.drag;
+            this.vy = this.vy * this.drag + this.gravity;
+            this.x += this.vx + Math.sin(this.swayPhase) * 0.35;
+            this.y += this.vy;
+            this.life -= this.decay;
+          } else {
+            this.x += this.vx + Math.sin(this.swayPhase) * this.swayAmp;
+            this.y += this.vy;
+
+            if (this.y > height + 30) {
+              if (this.isShowerExtra) {
+                this.life = 0;
+              } else {
+                this.y = -25;
+                this.x = Math.random() * width;
+              }
+            }
+            if (this.x > width + 35) this.x = -30;
+            if (this.x < -35) this.x = width + 30;
+          }
+        }
+
+        draw(ctx) {
+          if (this.life <= 0) return;
+
+          // Simulate 3D perspective foreshortening via cos(rotX) & cos(rotY)
+          const scaleX = Math.max(0.22, Math.abs(Math.cos(this.rotY)));
+          const scaleY = Math.max(0.25, Math.abs(Math.cos(this.rotX)));
+
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.rotZ);
+          ctx.scale(scaleX, scaleY);
+          ctx.globalAlpha = Math.min(0.92, this.life * 0.9);
+
+          const s = this.size;
+          const grad = ctx.createLinearGradient(-s, -s, s, s);
+          grad.addColorStop(0, this.palette.highlight);
+          grad.addColorStop(0.55, this.palette.base);
+          grad.addColorStop(1, this.palette.shadow);
+
+          ctx.fillStyle = grad;
+
+          // Organic Curved Rose Petal Silhouette
+          ctx.beginPath();
+          ctx.moveTo(0, -s);
+          ctx.bezierCurveTo(s * 0.95, -s * 0.85, s * 1.15, s * 0.35, 0, s);
+          ctx.bezierCurveTo(-s * 1.15, s * 0.35, -s * 0.95, -s * 0.85, 0, -s);
+          ctx.closePath();
+          ctx.fill();
+
+          // Subtle Silk Vein Highlight
+          ctx.strokeStyle = 'rgba(255, 235, 240, 0.16)';
+          ctx.lineWidth = 0.6;
+          ctx.beginPath();
+          ctx.moveTo(0, -s * 0.7);
+          ctx.quadraticCurveTo(s * 0.15, 0, 0, s * 0.75);
+          ctx.stroke();
+
+          ctx.restore();
+        }
+      }
+
+      // Initialize Ambient Petals & Golden Light Bokeh
+      const initialPetalCount = window.innerWidth < 640 ? 24 : 38;
+      const initialBokehCount = window.innerWidth < 640 ? 18 : 30;
+
+      for (let i = 0; i < initialPetalCount; i++) {
+        petals.push(new RosePetal());
+      }
+      for (let i = 0; i < initialBokehCount; i++) {
+        bokehParticles.push(new BokehOrb());
+      }
+
+      // Spawn a radial bloom of rose petals at tap/click coordinates
+      function spawnRadialBloom(x, y, count = 16) {
+        for (let i = 0; i < count; i++) {
+          petals.push(
+            new RosePetal({
+              isBurst: true,
+              x,
+              y,
+              size: 7 + Math.random() * 9
+            })
+          );
+        }
+      }
+
+      // Trigger a lush cascade of petals from top of viewport
+      function triggerRoseShower(count = 45) {
+        for (let i = 0; i < count; i++) {
+          const p = new RosePetal({
+            x: Math.random() * width,
+            y: -20 - Math.random() * 260,
+            size: 9 + Math.random() * 12
+          });
+          p.vy = 1.6 + Math.random() * 2.1;
+          p.isShowerExtra = true;
+          petals.push(p);
+        }
+      }
+
+      // Tap / Click anywhere on the unlocked page spawns a radial bloom
+      document.addEventListener('pointerdown', (e) => {
+        if (!isUnlocked) return;
+        // Avoid double-spawning when pressing floating control buttons
+        if (e.target.closest('#petalControls')) return;
+        spawnRadialBloom(e.clientX, e.clientY, 15);
+      });
+
+      // Floating Pill Controls: Shower Roses & Pause/Resume Ambient Petals
+      const showerRosesBtn = document.getElementById('showerRosesBtn');
+      const togglePetalsBtn = document.getElementById('togglePetalsBtn');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const playIcon = document.getElementById('playIcon');
+
+      showerRosesBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (ambientPaused) {
+          ambientPaused = false;
+          pauseIcon.classList.remove('hidden');
+          playIcon.classList.add('hidden');
+        }
+        triggerRoseShower(50);
+      });
+
+      togglePetalsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        ambientPaused = !ambientPaused;
+        if (ambientPaused) {
+          pauseIcon.classList.add('hidden');
+          playIcon.classList.remove('hidden');
+        } else {
+          pauseIcon.classList.remove('hidden');
+          playIcon.classList.add('hidden');
+        }
+      });
+
+      // Main Animation Loop
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Render Golden Candlelight Bokeh
+        for (let i = 0; i < bokehParticles.length; i++) {
+          if (!ambientPaused) {
+            bokehParticles[i].update();
+          }
+          bokehParticles[i].draw(ctx);
+        }
+
+        // Render 3D-Tumbling Rose Petals
+        for (let i = petals.length - 1; i >= 0; i--) {
+          const p = petals[i];
+          if (!ambientPaused || p.isBurst) {
+            p.update();
+          }
+          p.draw(ctx);
+
+          if (p.life <= 0) {
+            petals.splice(i, 1);
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('load', () => {
+        animate();
+      });
+    })();
+  </script>
+</body>
+</html>
